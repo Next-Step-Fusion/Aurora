@@ -1,0 +1,34 @@
+name = "aurora_standalone"
+version = "0.1.0"
+description = "Aurora mem-interact library for coupling with NSFsim core."
+
+[build]
+auto-executables = false
+auto-tests = false
+auto-examples = false
+
+[fortran]
+implicit-typing = true
+implicit-external = true
+source-form = "free"
+
+[library]
+source-dir = "src"
+type = "shared"
+
+[install]
+library = true
+
+
+[features]
+debug.flags = "-g -O0"
+debug.gfortran.flags = "-fbacktrace -fcheck=all -fbounds-check -funroll-loops -ffixed-line-length-none -ffree-line-length-none -fno-automatic -fno-align-commons -fPIC"
+debug.preprocess.cpp.macros = ["DEBUG"]
+
+release.flags = "-O2"
+release.gfortran.flags = "-ffixed-line-length-none -ffree-line-length-none -fno-automatic -funroll-loops -fPIC -flto"
+release.preprocess.cpp.macros = ["NDEBUG"]
+
+[profiles]
+debug = ["debug"]
+release = ["release"]
